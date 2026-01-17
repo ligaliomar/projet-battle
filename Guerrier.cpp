@@ -1,0 +1,40 @@
+#include "guerrier.h"
+#include <cstdlib>
+#include <ctime>
+#include <algorithm>
+
+// Initialisation des constantes statiques
+const double Guerrier::BONUS_DEGATS_FAIBLESSE = 1.2; // +20% dégâts
+const double Guerrier::SEUIL_PV_FAIBLESSE = 0.3;     // 30% des PV max
+
+Guerrier::Guerrier(const std::string& nom, int pv, int attaque, int defense, int vitesse)
+    : Hero(nom, pv, attaque, defense, vitesse) {
+    // La défense est la stat principale du guerrier
+    // On pourrait augmenter la défense ici si nécessaire
+}
+
+Guerrier::~Guerrier() {
+    // Destructeur
+}
+
+int Guerrier::getClasse() const {
+    return CLASSE_ID;
+}
+
+int Guerrier::calculerDegats(const Hero& cible) {
+    // Réutilise la formule de base de Hero (division + aléatoire)
+    int degats = Hero::calculerDegats(cible);
+    
+    // Ajoute le bonus spécifique du Guerrier : +20% si PV < 30%
+    if (pv < pvMax * SEUIL_PV_FAIBLESSE) {
+        degats = static_cast<int>(degats * BONUS_DEGATS_FAIBLESSE);
+    }
+    return degats;
+}
+
+void Guerrier::perdrePV(int montant) {
+    // Le guerrier a une défense naturelle grâce à sa stat principale
+    // On pourrait réduire légèrement les dégâts reçus ici
+    int degatsReduits = static_cast<int>(montant * 0.9); // Réduction de 10%
+    Hero::perdrePV(degatsReduits);
+}
