@@ -1,4 +1,4 @@
-# ⚔️ Dungeon Auto-Battle
+#  Dungeon Auto-Battle
 
 Un jeu de combat automatique en C++ où deux joueurs créent des équipes de héros qui s'affrontent dans des batailles épiques !
 
@@ -6,7 +6,7 @@ Un jeu de combat automatique en C++ où deux joueurs créent des équipes de hé
 
 ---
 
-## 📋 Table des matières
+##  Table des matières
 1. [Vue d'ensemble](#vue-densemble)
 2. [Compilation et exécution](#compilation-et-exécution)
 3. [Description des classes](#description-des-classes)
@@ -14,7 +14,7 @@ Un jeu de combat automatique en C++ où deux joueurs créent des équipes de hé
 
 ---
 
-## 🎮 Vue d'ensemble
+## Vue d'ensemble
 
 Dungeon Auto-Battle est un jeu où chaque joueur dispose d'une réserve de 6 héros et en sélectionne 3 pour combattre. Les héros possèdent 4 classes différentes avec des bonus spéciaux uniques :
 
@@ -27,7 +27,7 @@ Les combats sont automatiques : les héros s'affrontent selon leur vitesse, et l
 
 ---
 
-## 🔧 Compilation et exécution
+## Compilation et exécution
 
 ### Prérequis
 - Compilateur C++ (MinGW g++)
@@ -49,7 +49,7 @@ main.exe
 
 ---
 
-## 📚 Description des classes
+## Description des classes
 
 ### Classe abstraite : Hero
 Classe de base pour tous les héros. Définit les caractéristiques communes :
@@ -206,7 +206,7 @@ Héros : ████████░░░░░░░░░░  75/100
 
 ---
 
-## 🎮 Guide de jeu
+## Guide de jeu
 
 ### Lancement du jeu
 1. Exécutez `main.exe`
@@ -240,17 +240,17 @@ Héros : ████████░░░░░░░░░░  75/100
 4. **Arbre du tournoi** :
    - **4 joueurs** : Demi-finale 1 (J1 vs J2) + Demi-finale 2 (J3 vs J4) + Grande Finale
    - **3 joueurs** : Demi-finale (J1 vs J2) + Finale (Vainqueur vs J3) - Mode "King of the Hill"
-5. **Affichage du Champion** : Le champion ultime est couronné 👑
+5. **Affichage du Champion** : Le champion ultime est couronné
 
 ### Résultats
 À la fin du combat, le jeu affiche :
-- État de chaque héros (vivant ✓ ou vaincu ✗)
+- État de chaque héros (vivant ou vaincu)
 - Nombre de survivants par équipe
-- Équipe gagnante 🏆
+- Équipe gagnante
 
 ---
 
-## 🎲 Système de génération des héros
+## Système de génération des héros
 
 Chaque héros aléatoire reçoit :
 - **Nom** : Généré aléatoirement avec un prénom et un titre
@@ -263,7 +263,7 @@ Chaque héros aléatoire reçoit :
 
 ---
 
-## 🔢 Formules de dégâts
+## Formules de dégâts
 
 ### Dégâts de base
 ```
@@ -281,7 +281,7 @@ minimum : 5 dégâts
 
 ---
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 projetCombat/
@@ -299,11 +299,11 @@ projetCombat/
 
 ---
 
-## 💡 Exemple de partie
+## Exemple de partie
 
 ```
 ============================================================
-                    ⚔️  DUNGEON AUTO-BATTLE  ⚔️
+                    Dungeon Auto-Battle
 ============================================================
                 Un combat épique vous attend !
 
@@ -314,7 +314,7 @@ projetCombat/
 Votre choix : 2
 
 ============================================================
-                    🏆 MODE TOURNOI 🏆
+                    Mode Tournoi
 ============================================================
 
 Combien de joueurs participent ? (3 ou 4) : 3
@@ -342,22 +342,22 @@ Heros 3/3 - Numero du heros a choisir (1-6) : 5
 
 [Même processus pour Bob et Charlie...]
 
-🥊 DEMI-FINALE 🥊
+Demi-finale
 [Alice combat Bob...]
 
 Le dernier challenger Charlie entre en lice !
 
-🔥 LA FINALE 🔥
+Finale
 [Vainqueur affronte Charlie...]
 
 ============================================================
-👑 LE CHAMPION ULTIME EST : Alice 👑
+Le champion ultime est : Alice
 ============================================================
 ```
 
 ---
 
-## 🐛 Dépannage
+##  Dépannage
 
 ### Erreur : "Erreur : un des héros est nul"
 → Assurez-vous que les équipes sont générées correctement
@@ -370,7 +370,7 @@ Le dernier challenger Charlie entre en lice !
 
 ---
 
-## 📝 Notes pour les développeurs
+## Notes pour les développeurs
 
 - Toutes les classes héritent de `Hero`
 - Les méthodes virtuelles `calculerDegats()` et `perdrePV()` sont redéfinies pour chaque classe
@@ -379,21 +379,21 @@ Le dernier challenger Charlie entre en lice !
 
 ---
 
-## ✅ Fonctionnalités complètes
+## Fonctionnalités
 
-- ✅ 4 classes de héros avec bonus uniques
-- ✅ Génération aléatoire de héros
-- ✅ Système de combat 1v1 et équipe (3v3)
-- ✅ Mode Tournoi multi-joueurs (3-4 joueurs)
-- ✅ Sélection interactive des équipes
-- ✅ Affichage dynamique de la barre de vie
-- ✅ Affichage détaillé du combat (stats attaque/défense, PV avant/après)
-- ✅ Menu de jeu avec boucle principale améliorée
-- ✅ Gestion correcte des noms de joueurs (std::cin.ignore())
-- ✅ Calcul des dégâts avec bonus de classe
-- ✅ Statistiques complètes par héros
-- ✅ Support des caractères spéciaux UTF-8 (Windows)
+- 4 classes de héros avec bonus uniques
+- Génération aléatoire de héros
+- Système de combat 1v1 et équipe (3v3)
+- Mode Tournoi multi-joueurs (3-4 joueurs)
+- Sélection interactive des équipes
+- Affichage dynamique de la barre de vie
+- Affichage détaillé du combat (stats attaque/défense, PV avant/après)
+- Menu de jeu avec boucle principale améliorée
+- Gestion correcte des noms de joueurs (std::cin.ignore())
+- Calcul des dégâts avec bonus de classe
+- Statistiques complètes par héros
+- Support des caractères spéciaux UTF-8 (Windows)
 
 ---
 
-**Bon jeu ! ⚔️**
+**Bon jeu !**
