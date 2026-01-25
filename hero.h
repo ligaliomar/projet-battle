@@ -20,6 +20,18 @@ protected:
     int defense;
     int vitesse;
     bool estVivant;
+    // Effets de statut
+    bool estSaignant;
+    int toursSaignement;
+    
+    bool aBouclier;
+    int toursBouclier;
+    
+    bool estBrule;
+    int toursBrulure;
+    // Objet Potion
+    bool aPotion;
+
 
 public:
     /**
@@ -114,12 +126,45 @@ public:
     /**
      * Effet spécial exécuté au début du tour du héros.
      */
-    virtual void effetDebutTour() {}
+    virtual void effetDebutTour();
     
     /**
      * Effet spécial exécuté à la fin du tour du héros.
      */
-    virtual void effetFinTour() {}
+    virtual void effetFinTour(); 
+    
+    /**
+     * Utilise une potion pour restaurer 50 PV au héros.
+     *
+     * La potion ne peut être utilisée que si le héros en possède une
+     * et que ses PV ne sont pas au maximum.
+     * Une fois utilisée, la potion est consommée.
+     */
+
+    void utiliserPotion();
+    
+    /**
+     * Applique l'effet de saignement au héros.
+     *
+     * tours : nombre de tours pendant lesquels le saignement est actif
+     */
+    virtual void appliquerSaignement(int tours);
+
+    /**
+     * Applique l'effet de bouclier au héros.
+     *
+     * tours : nombre de tours pendant lesquels le bouclier est actif
+     */
+
+    virtual void appliquerBouclier(int tours);
+
+    /**
+     * Applique l'effet de brûlure au héros.
+     *
+     * tours : nombre de tours pendant lesquels la brûlure est active
+     */
+
+    virtual void appliquerBrulure(int tours);
 
     // ===== Utilitaires =====
     

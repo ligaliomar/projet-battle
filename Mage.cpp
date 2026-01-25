@@ -30,21 +30,19 @@ int Mage::getClasse() const {
     return CLASSE_ID;
 }
 
+
 int Mage::calculerDegats(const Hero& cible) const {
-    // Le Mage ignore 30% de la défense ennemie
+    
     int defenseEffective = static_cast<int>(cible.getDefense() * (1.0 - IGNORE_DEFENSE));
-    
-    // S'assurer que la défense est au moins 1
     int defense = std::max(1, defenseEffective);
-    
-    // Calcul des dégâts de base : (Attaque × 10) / Défense
     int degatsBase = (attaque * 10) / defense;
-    
-    // Facteur aléatoire pour dégâts plus variables (entre 0.7 et 1.3)
     double variation = VARIATION_DEGATS_MIN + (rand() % 61) / 100.0;
-    
     int degatsFinaux = static_cast<int>(degatsBase * variation);
     
+    // Bonus : 25% de chance d'appliquer une brûlure
+    if (rand() % 100 < 25) {
+        const_cast<Hero&>(cible).appliquerBrulure(3); // 3 tours de brûlure
+    }
     // S'assurer qu'il y a au moins 5 points de dégât pour un combat plus dynamique
     return (degatsFinaux < 5) ? 5 : degatsFinaux;
 }

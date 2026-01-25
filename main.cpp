@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <string>
+#include <vector>
 #include "hero.h"
 #include "guerrier.h"
 #include "mage.h"
@@ -82,13 +83,14 @@ int main() {
     srand(time(0));
 
     int choixPrincipal = 0;
-    while (choixPrincipal != 2) {
+    while (true) {
         separateur();
         std::cout << "                        ⚔️  DUNGEON AUTO-BATTLE  ⚔️" << std::endl;
         separateur();
         std::cout << "                    Un combat épique vous attend !\n" << std::endl;
         std::cout << "                        [1] Nouvelle Partie" << std::endl;
-        std::cout << "                        [2] Quitter\n" << std::endl;
+        std::cout << "                        [2] Mode Tournoi " << std::endl;
+        std::cout << "                        [3] Quitter\n" << std::endl;
         std::cout << "Votre choix : ";
         std::cin >> choixPrincipal;
         std::cin.ignore(); // Nettoie le buffer après le cin
@@ -100,10 +102,12 @@ int main() {
             std::cout << ">>> JOUEUR 1 <<<" << std::endl;
             std::cout << "Entrez votre nom : ";
             std::getline(std::cin, nomJoueur1);
+           
             
             std::cout << "\n>>> JOUEUR 2 <<<" << std::endl;
             std::cout << "Entrez votre nom : ";
             std::getline(std::cin, nomJoueur2);
+            
             
             // Créer les joueurs
             Joueur joueur1(nomJoueur1);
@@ -135,7 +139,7 @@ int main() {
             
             // Afficher l'équipe du joueur 1
             separateur();
-            std::cout << "           ⚔️  EQUIPE DE " << nomJoueur1 << " ⚔️" << std::endl;
+            std::cout << "           🚩  EQUIPE DE " << nomJoueur1 << " 🚩" << std::endl;
             separateur();
             std::cout << std::endl;
             
@@ -149,7 +153,7 @@ int main() {
             // Afficher l'équipe du joueur 2
             std::cout << "\n";
             separateur();
-            std::cout << "           🛡️  EQUIPE DE " << nomJoueur2 << " 🛡️" << std::endl;
+            std::cout << "           🏁  EQUIPE DE " << nomJoueur2 << " 🏁" << std::endl;
             separateur();
             std::cout << std::endl;
             
@@ -243,6 +247,81 @@ int main() {
             separateur();
             std::cout << "\n     Merci d'avoir joue ! A bientot dans l'arene ! ⚔️\n" << std::endl;
             separateur();
+        }
+        else if (choixPrincipal == 2) {
+            // Mode tournoi
+            separateur();
+            std::cout << "                    🏆 MODE TOURNOI 🏆" << std::endl;
+            separateur();
+
+            int nbJoueurs;
+            do {
+                std::cout << "\nCombien de joueurs participent ? (3 ou 4) : ";
+                std::cin >> nbJoueurs;
+            } while (nbJoueurs < 3 || nbJoueurs > 4);
+            std::cin.ignore(); // Nettoyer le buffer
+            std::vector<Joueur*> participants;
+
+            // Initialisation des joueurs
+            for (int i = 0; i < nbJoueurs; i++) {
+                std::string nom;
+                std::cout << "Nom du Joueur " << (i + 1) << " : ";
+                std::getline(std::cin, nom);
+                
+                Joueur* j = new Joueur(nom);
+                j->genererEquipeAleatoire();
+                j->selectionnerEquipeInteractive();
+                participants.push_back(j);
+            }
+
+            Joueur* grandChampion = nullptr;
+
+            // Logique de l'arbre de tournoi
+            if (nbJoueurs == 4) {
+                // Demi-finale 1
+                std::cout << "\n🥊 DEMI-FINALE 1 🥊" << std::endl;
+                Joueur* g1 = nullptr;
+                int resultat1 = combatEquipes(*participants[0], *participants[1]);
+                g1 = (resultat1 == 1) ? participants[0] : participants[1];
+                
+                // Demi-finale 2
+                std::cout << "\n🥊 DEMI-FINALE 2 🥊" << std::endl;
+                Joueur* g2 = nullptr;
+                int resultat2 = combatEquipes(*participants[2], *participants[3]);
+                g2 = (resultat2 == 1) ? participants[2] : participants[3];
+                
+                // Finale
+                std::cout << "\n🔥 LA GRANDE FINALE 🔥" << std::endl;
+                int resultatFinal = combatEquipes(*g1, *g2);
+                grandChampion = (resultatFinal == 1) ? g1 : g2;
+            } 
+            else if (nbJoueurs == 3) {
+                // Mode "King of the Hill"
+                std::cout << "\n🥊 DEMI-FINALE 🥊" << std::endl;
+                Joueur* g1 = nullptr;
+                int resultat1 = combatEquipes(*participants[0], *participants[1]);
+                g1 = (resultat1 == 1) ? participants[0] : participants[1];
+                
+                std::cout << "\nLe dernier challenger " << participants[2]->getNom() << " entre en lice !" << std::endl;
+                std::cout << "\n🔥 LA FINALE 🔥" << std::endl;
+                int resultatFinal = combatEquipes(*g1, *participants[2]);
+                grandChampion = (resultatFinal == 1) ? g1 : participants[2];
+            }
+
+            // Cérémonie de victoire
+            separateur();
+            std::cout << "👑 LE CHAMPION ULTIME EST : " << grandChampion->getNom() << " 👑" << std::endl;
+            separateur();
+
+            // Nettoyage mémoire
+            for (Joueur* j : participants) delete j;
+            pause();
+        }
+        else if (choixPrincipal == 3) {
+            break;
+        }
+        else {
+            std::cout << "\nChoix invalide. Veuillez réessayer.\n" << std::endl;
         }
     }
 

@@ -110,6 +110,7 @@ void Joueur::selectionnerEquipeInteractive() {
         std::cout << "Heros " << (herosChoisis + 1) << "/3 - Numero du heros a choisir (1-6) : ";
         int choix;
         std::cin >> choix;
+        std::cin.ignore(); // Nettoie le buffer après cin >>
         
         // Validation du choix
         if (choix < 1 || choix > 6) {

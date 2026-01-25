@@ -29,6 +29,7 @@ int Archer::getClasse() const{
     return CLASSE_ID;
 }
 
+
 int Archer::calculerDegats(const Hero& cible) const {
      // Réutilise la formule de base de Hero (division + aléatoire)
     int degats = Hero::calculerDegats(cible);
@@ -38,6 +39,9 @@ int Archer::calculerDegats(const Hero& cible) const {
     if (chanceCritique < CHANCE_CRITIQUE) {
         degats *= MULT_CRITIQUE;
         std::cout << "Coup critique de l'Archer " << getNom() << " !" << std::endl;
+
+        //Bonus : Les coups critiques causent un saignement
+        const_cast<Hero&>(cible).appliquerSaignement(2); // 2 tours
     }
     return degats;
 }

@@ -14,7 +14,10 @@
  * Constructeur initialisant tous les attributs du héros.
  */
 Hero::Hero(const std::string& nom, int pv, int attaque, int defense, int vitesse)
-    : nom(nom), pv(pv), pvMax(pv), attaque(attaque), defense(defense), vitesse(vitesse), estVivant(true) {
+    : nom(nom), pv(pv), pvMax(pv), attaque(attaque), defense(defense), vitesse(vitesse), estVivant(true),
+      estSaignant(false), toursSaignement(0),
+      aBouclier(false), toursBouclier(0),
+      estBrule(false), toursBrulure(0), aPotion(true) {
 }
 
 Hero::~Hero() {
@@ -61,6 +64,75 @@ void Hero::setEstVivant(bool vivant) {
     estVivant = vivant;
 }
 
+void Hero::appliquerSaignement(int tours) {
+    estSaignant = true;
+    toursSaignement = tours;
+    std::cout << "    🩸 " << nom << " saigne ! (" << tours << " tours)" << std::endl;
+}
+
+void Hero::appliquerBouclier(int tours) {
+    aBouclier = true;
+    toursBouclier = tours;
+    std::cout << "    🛡️ " << nom << " active un bouclier ! (" << tours << " tours)" << std::endl;
+}
+
+void Hero::appliquerBrulure(int tours) {
+    estBrule = true;
+    toursBrulure = tours;
+    std::cout << "    🔥 " << nom << " brûle ! (" << tours << " tours)" << std::endl;
+}
+
+void Hero::effetDebutTour() {
+    // Vérifier si le héros doit utiliser sa potion (PV < 40%)
+    if (aPotion && pv < pvMax * 0.4) {
+        utiliserPotion();
+    }
+    // Gérer le saignement
+    if (estSaignant) {
+        int degats = pvMax * 0.05;
+        std::cout << "    🩸 " << nom << " perd " << degats << " PV (saignement)" << std::endl;
+        perdrePV(degats);
+        toursSaignement--;
+        if (toursSaignement <= 0) {
+            estSaignant = false;
+        }
+    }
+    
+    // Gérer la brûlure
+    if (estBrule) {
+        int degats = pvMax * 0.08;
+        std::cout << "    🔥 " << nom << " subit " << degats << " dégâts (brûlure)" << std::endl;
+        perdrePV(degats);
+        toursBrulure--;
+        if (toursBrulure <= 0) {
+            estBrule = false;
+        }
+    }
+}
+
+void Hero::effetFinTour() {
+    // Gérer le bouclier
+    if (aBouclier) {
+        toursBouclier--;
+        if (toursBouclier <= 0) {
+            aBouclier = false;
+            std::cout << "    ✗ Le bouclier de " << nom << " disparaît" << std::endl;
+        }
+    }
+}
+
+
+void Hero::utiliserPotion() {
+    if (aPotion && pv < pvMax) {  // Si le héros a une potion ET n'est pas à 100% PV
+        int soin = 50;
+        pv += soin;
+        if (pv > pvMax) pv = pvMax;  // Ne pas dépasser les PV max
+        
+        std::cout << "    🧪 " << nom << " utilise une Potion ! (+" << soin << " PV)" << std::endl;
+        aPotion = false;  // La potion est consommée
+    }
+}
+
 int Hero::calculerDegats(const Hero& cible) const {
      // Défense minimum de 1 pour éviter division par zéro
     int defense = cible.getDefense();
@@ -77,6 +149,12 @@ int Hero::calculerDegats(const Hero& cible) const {
     // Application du facteur aléatoire
     int degats = (int)(degatsBase * facteurAleatoire);
     
+    // Si la cible a un bouclier, réduire les dégâts
+    if (cible.aBouclier) {
+        degats = degats * 0.5; // 50% de réduction
+        std::cout << "    🛡️ Bouclier actif ! Dégâts réduits de moitié" << std::endl;
+    }
+
     // Minimum 5 dégâts
     if (degats < 5) {
         degats = 5;

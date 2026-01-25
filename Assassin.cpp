@@ -26,14 +26,16 @@ int Assassin::getClasse() const {
 }
 
 int Assassin::calculerDegats(const Hero& cible) const {
-    // 1. On utilise la formule de base de Hero
     int degats = Hero::calculerDegats(cible);
     
-    // 2. Bonus Spécial Assassin : Attaque Surprise
+    //  Bonus Spécial Assassin : Attaque Surprise
     // Si la cible a encore tous ses PV, on multiplie les dégâts
     if (cible.getPv() == cible.getPvMax()) {
         degats = static_cast<int>(degats * 1.5);
         std::cout << "L'Assassin " << getNom() << " lance une Attaque Surprise (+50%) !" << std::endl;
+
+        //Bonus : L'attaque surprise empoisonne la cible
+        const_cast<Hero&>(cible).appliquerSaignement(3); // 4 tours de poison
     }
     
     return degats;

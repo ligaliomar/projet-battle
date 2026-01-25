@@ -34,13 +34,23 @@ int Guerrier::calculerDegats(const Hero& cible) const {
     // Réutilise la formule de base de Hero (division + aléatoire)
     int degats = Hero::calculerDegats(cible);
     
-    // Ajoute le bonus spécifique du Guerrier : +20% si PV < 30%
+    // le bonus  +20% si PV < 30%
     if (pv < pvMax * SEUIL_PV_FAIBLESSE) {
         degats = static_cast<int>(degats * BONUS_DEGATS_FAIBLESSE);
     }
     return degats;
 }
+// ✨ NOUVEAU : Le Guerrier peut activer un bouclier en début de tour
+void Guerrier::effetDebutTour() {
+    // Gère saignement + brûlure
+    Hero::effetDebutTour();
+    
+    // 20% de chance d'activer un bouclier si le Guerrier n'en a pas déjà un
+    if (!aBouclier && rand() % 100 < 20) {
+        appliquerBouclier(2); // Bouclier pour 2 tours
+    }
 
+}
 void Guerrier::perdrePV(int montant) {
     // Le guerrier a une défense naturelle grâce à sa stat principale
     // On pourrait réduire légèrement les dégâts reçus ici

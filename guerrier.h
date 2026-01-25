@@ -45,6 +45,11 @@ public:
     virtual int calculerDegats(const Hero& cible) const override;
     
     /**
+     * Effet spécial au début du tour du Guerrier.
+     */
+    virtual void effetDebutTour() override;
+
+    /**
      * Réduit les PV en tenant compte de la défense du Guerrier.
      *
      * montant : montant des dégâts à appliquer
