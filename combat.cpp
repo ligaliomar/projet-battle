@@ -2,94 +2,83 @@
 #include "guerrier.h"
 #include "mage.h"
 #include "archer.h"
+/**
+ * Implémentation des fonctions de combat.
+ *
+ * Gère les combats 1v1 et les combats d'équipe (3v3) avec affichage des résultats.
+ *
+ * Auteurs : Asmae Zaloufi et Omar Senouci
+ */
+
 #include "combat.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <iomanip>
 
 int combat(Hero* h1, Hero* h2) {
-    // Vérifier que les héros sont valides
-    if (!h1 || !h2) {
-        std::cerr << "Erreur : un des héros est nul" << std::endl;
-        return 0;
-    }
-    
-    std::cout << "=== Début du combat entre " << h1->getNom() 
-              << " et " << h2->getNom() << " ===" << std::endl;
-    
-    // Déterminer qui commence en fonction de la vitesse
-    Hero* attaquant;
-    Hero* defenseur;
-    
-    // Le héros le plus rapide a plus de chances de commencer
+    if (!h1 || !h2) return 0;
+
+    // --- EN-TÊTE DU DUEL ---
+    std::cout << "\n╔════════════════════════════════════════════════════════════╗" << std::endl;
+    std::cout << "║              ⚔️  DÉBUT DU DUEL ÉPIQUE  ⚔️               ║" << std::endl;
+    std::cout << "╚════════════════════════════════════════════════════════════╝" << std::endl;
+    std::cout << "      " << h1->getNom() << "  VS  " << h2->getNom() << "\n" << std::endl;
+
+    Hero *attaquant, *defenseur;
     int chanceH1 = 50 + (h1->getVitesse() - h2->getVitesse());
     chanceH1 = (chanceH1 < 10) ? 10 : (chanceH1 > 90) ? 90 : chanceH1;
-    
-    int tirage = rand() % 100;
-    if (tirage < chanceH1) {
-        attaquant = h1;
-        defenseur = h2;
+
+    if ((rand() % 100) < chanceH1) {
+        attaquant = h1; defenseur = h2;
     } else {
-        attaquant = h2;
-        defenseur = h1;
+        attaquant = h2; defenseur = h1;
     }
-    
-    std::cout << attaquant->getNom() << " commence le combat !" << std::endl;
-    
+
+    std::cout << "   ➔ " << attaquant->getNom() << " prend l'initiative !\n" << std::endl;
+
     int tour = 1;
     while (h1->getEstVivant() && h2->getEstVivant()) {
-        std::cout << "--- Tour " << tour << " ---" << std::endl;
-        
-        // Effet début de tour pour l'attaquant
+        // --- AFFICHAGE DU TOUR ---
+        std::cout << "  ╭─────────────────── TOUR " << std::setw(2) << tour << " ───────────────────╮" << std::endl;
+
         attaquant->effetDebutTour();
-        
-        // Calcul et application des dégâts
         int degats = attaquant->calculerDegats(*defenseur);
-        std::cout << attaquant->getNom() << " attaque " << defenseur->getNom() 
-                  << " et inflige " << degats << " points de degats !" << std::endl;
         
+        std::cout << "    ⚡ " << attaquant->getNom() << " attaque !" << std::endl;
+        std::cout << "    💥 Dégâts infligés : " << degats << std::endl;
+
         defenseur->perdrePV(degats);
-        std::cout << defenseur->getNom() << " a maintenant " << defenseur->getPv() 
-                  << " PV." << std::endl;
-        
-        // Effet fin de tour pour l'attaquant
+
+        // --- BARRE DE VIE DYNAMIQUE ---
+        std::cout << "    " << std::left << std::setw(15) << defenseur->getNom() << " : ";
+        afficherBarreVie(defenseur->getPv(), defenseur->getPvMax());
+        std::cout << std::endl;
+
         attaquant->effetFinTour();
-        
-        // Vérifier si le défenseur est vaincu
+
         if (defenseur->estVaincu()) {
-            std::cout << defenseur->getNom() << " est vaincu !" << std::endl;
+            std::cout << "    💀 " << defenseur->getNom() << " est KO !" << std::endl;
+            std::cout << "  ╰──────────────────────────────────────────────╯" << std::endl;
             break;
         }
-        
-        // Échanger les rôles pour le prochain tour
+
+        std::cout << "  ╰──────────────────────────────────────────────╯" << std::endl;
+
+        // Échange des rôles
         Hero* temp = attaquant;
         attaquant = defenseur;
         defenseur = temp;
-        
         tour++;
     }
-    
-    // Déterminer le vainqueur
-    int vainqueur;
-    if (h1->getEstVivant()) {
-        std::cout << h1->getNom() << " remporte le combat !" << std::endl;
-        vainqueur = 1;
-    } else if (h2->getEstVivant()) {
-        std::cout << h2->getNom() << " remporte le combat !" << std::endl;
-        vainqueur = 2;
-    } else {
-        std::cout << "Match nul ! Les deux heros sont vaincus simultanement." << std::endl;
-        vainqueur = 0;
-    }
-    
-    std::cout << "=== Fin du combat ===" << std::endl;
 
-    if (vainqueur == 1) {
-        h1->reinitialiserPV();  // Seulement le gagnant
-    } else if (vainqueur == 2) {
-        h2->reinitialiserPV();  
-    }
-    
+    // --- RÉSULTAT ---
+    Hero* gagnant = h1->getEstVivant() ? h1 : h2;
+    std::cout << "\n  🏆 VICTOIRE : " << gagnant->getNom() << " ! 🏆\n" << std::endl;
+
+    int vainqueur = (h1->getEstVivant()) ? 1 : (h2->getEstVivant() ? 2 : 0);
+    if (vainqueur != 0) gagnant->reinitialiserPV();
+
     return vainqueur;
 }
 
@@ -138,4 +127,18 @@ int combatEquipes(Joueur& j1, Joueur& j2){
         std::cout << "\nLe combat d'équipe se termine par un match nul !" << std::endl;
         return 0; // Match nul
 }
+
+}
+// Fonction pour afficher une barre de vie ASCII
+void afficherBarreVie(int pvActuels, int pvMax) {
+    int longueur = 40;
+    // On s'assure que les PV ne sont pas négatifs pour le calcul
+    int pvCalcul = (pvActuels < 0) ? 0 : pvActuels;
+    int rempli = (pvCalcul * longueur) / pvMax;
+    
+    for (int i = 0; i < longueur; i++) {
+        if (i < rempli) std::cout << "█";
+        else std::cout << "░";
+    }
+    std::cout << "  " << pvActuels << "/" << pvMax;
 }

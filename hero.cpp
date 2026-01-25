@@ -1,6 +1,18 @@
+/**
+ * Implémentation de la classe Hero (classe de base abstraite).
+ *
+ * Contient les implémentations des getters, setters et méthodes utilitaires
+ * communes à tous les héros.
+ *
+ * Auteurs : Asmae Zaloufi et Omar Senouci
+ */
+
 #include "hero.h"
 #include <iostream>
 
+/**
+ * Constructeur initialisant tous les attributs du héros.
+ */
 Hero::Hero(const std::string& nom, int pv, int attaque, int defense, int vitesse)
     : nom(nom), pv(pv), pvMax(pv), attaque(attaque), defense(defense), vitesse(vitesse), estVivant(true) {
 }
@@ -49,7 +61,7 @@ void Hero::setEstVivant(bool vivant) {
     estVivant = vivant;
 }
 
-int Hero::calculerDegats(const Hero& cible) {
+int Hero::calculerDegats(const Hero& cible) const {
      // Défense minimum de 1 pour éviter division par zéro
     int defense = cible.getDefense();
     if (defense < 1) {

@@ -1,3 +1,11 @@
+/**
+ * Implémentation de la classe Archer.
+ *
+ * Héros spécialisé en attaques de précision avec coup critique et esquive.
+ *
+ * Auteurs : Asmae Zaloufi et Omar Senouci
+ */
+
 #include "Archer.h"
 #include <cstdlib>
 #include <ctime>
@@ -21,7 +29,7 @@ int Archer::getClasse() const{
     return CLASSE_ID;
 }
 
-int Archer::calculerDegats(const Hero& cible) {
+int Archer::calculerDegats(const Hero& cible) const {
      // Réutilise la formule de base de Hero (division + aléatoire)
     int degats = Hero::calculerDegats(cible);
     

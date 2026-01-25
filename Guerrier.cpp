@@ -1,3 +1,12 @@
+/**
+ * Implémentation de la classe Guerrier.
+ *
+ * Héros spécialisé en combat rapproché avec haute défense et bonus de dégâts
+ * quand les points de vie sont faibles.
+ *
+ * Auteurs : Asmae Zaloufi et Omar Senouci
+ */
+
 #include "guerrier.h"
 #include <cstdlib>
 #include <ctime>
@@ -21,7 +30,7 @@ int Guerrier::getClasse() const {
     return CLASSE_ID;
 }
 
-int Guerrier::calculerDegats(const Hero& cible) {
+int Guerrier::calculerDegats(const Hero& cible) const {
     // Réutilise la formule de base de Hero (division + aléatoire)
     int degats = Hero::calculerDegats(cible);
     

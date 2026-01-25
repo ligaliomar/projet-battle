@@ -3,23 +3,51 @@
 
 #include "hero.h"
 
+/**
+ * Héros spécialisé en magie ignorant 30% de la défense ennemie.
+ *
+ * Caractéristiques : Dégâts variables (0.8x à 1.2x), excellente attaque magique
+ * Auteurs : Asmae Zaloufi et Omar Senouci
+ */
 class Mage : public Hero {
 public:
-    // Constructeur
+    /**
+     * Constructeur du Mage.
+     *
+     * nom : nom du héros
+     * pv : points de vie initiaux
+     * attaque : valeur d'attaque magique
+     * defense : valeur de défense
+     * vitesse : valeur de vitesse
+     */
     Mage(const std::string& nom, int pv, int attaque, int defense, int vitesse);
     
-    // Destructeur
+    /**
+     * Destructeur du Mage.
+     */
     virtual ~Mage();
     
-    // Méthodes virtuelles redéfinies
+    /**
+     * Retourne le nom de la classe.
+     *
+     * Retour : "Mage"
+     */
     virtual int getClasse() const override;
-    virtual int calculerDegats(const Hero& cible) override;
     
-    // Constantes pour la classe
+    /**
+     * Calcule les dégâts en ignorant 30% de la défense ennemie.
+     * Les dégâts ont également une variation aléatoire (0.8x à 1.2x).
+     *
+     * cible : référence au héros ennemi
+     *
+     * Retour : dégâts calculés après ignorance de défense et variation
+     */
+    virtual int calculerDegats(const Hero& cible) const override;
+    
     static const int CLASSE_ID = 2;
-    static const double IGNORE_DEFENSE; // Ignore 30% de la défense ennemie
-    static const double VARIATION_DEGATS_MIN; // Facteur minimum pour les dégâts variables
-    static const double VARIATION_DEGATS_MAX; // Facteur maximum pour les dégâts variables
+    static const double IGNORE_DEFENSE;
+    static const double VARIATION_DEGATS_MIN;
+    static const double VARIATION_DEGATS_MAX;
 };
 
 #endif // MAGE_H

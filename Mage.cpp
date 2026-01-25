@@ -1,3 +1,11 @@
+/**
+ * Implémentation de la classe Mage.
+ *
+ * Héros spécialisé en magie ignorant 30% de la défense ennemie avec dégâts variables.
+ *
+ * Auteurs : Asmae Zaloufi et Omar Senouci
+ */
+
 #include "mage.h"
 #include <cstdlib>
 #include <ctime>
@@ -22,7 +30,7 @@ int Mage::getClasse() const {
     return CLASSE_ID;
 }
 
-int Mage::calculerDegats(const Hero& cible) {
+int Mage::calculerDegats(const Hero& cible) const {
     // Le Mage ignore 30% de la défense ennemie
     int defenseEffective = static_cast<int>(cible.getDefense() * (1.0 - IGNORE_DEFENSE));
     
