@@ -70,7 +70,7 @@ public:
     void ajouterHero(Hero* h);
     
     /**
-     * Sélectionne les 3 premiers héros de la réserve pour l'équipe de combat.
+     * Sélectionne les 3 héros pour l'équipe de combat.
      */
     void selectionnerEquipe();
     
