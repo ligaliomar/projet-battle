@@ -2,6 +2,13 @@
 #include "guerrier.h"
 #include "mage.h"
 #include "archer.h"
+#include "assassin.h"
+#include "combat.h"
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <iomanip>
+
 /**
  * Implémentation des fonctions de combat.
  *
@@ -10,11 +17,19 @@
  * Auteurs : Asmae Zaloufi et Omar Senouci
  */
 
-#include "combat.h"
-#include <iostream>
-#include <cstdlib>
-#include <ctime>
-#include <iomanip>
+// Fonction pour afficher une barre de vie ASCII
+void afficherBarreVie(int pvActuels, int pvMax) {
+    int longueur = 40;
+    // On s'assure que les PV ne sont pas négatifs pour le calcul
+    int pvCalcul = (pvActuels < 0) ? 0 : pvActuels;
+    int rempli = (pvCalcul * longueur) / pvMax;
+    
+    for (int i = 0; i < longueur; i++) {
+        if (i < rempli) std::cout << "█";
+        else std::cout << "░";
+    }
+    std::cout << "  " << pvActuels << "/" << pvMax;
+}
 
 int combat(Hero* h1, Hero* h2) {
     if (!h1 || !h2) return 0;
@@ -43,12 +58,27 @@ int combat(Hero* h1, Hero* h2) {
         std::cout << "  ╭─────────────────── TOUR " << std::setw(2) << tour << " ───────────────────╮" << std::endl;
 
         attaquant->effetDebutTour();
-        int degats = attaquant->calculerDegats(*defenseur);
+         // --- JOURNAL DÉTAILLÉ ---
+        std::cout << "\n    📊 DÉTAILS DE L'ATTAQUE :" << std::endl;
+        std::cout << "    ├─ Attaquant : " << attaquant->getNom() << std::endl;
+        std::cout << "    ├─ Défenseur : " << defenseur->getNom() << std::endl;
+        std::cout << "    ├─ Attaque base : " << attaquant->getAttaque() << std::endl;
+        std::cout << "    ├─ Défense adverse : " << defenseur->getDefense() << std::endl;
         
+        int pvAvant = defenseur->getPv();
+
+        int degats = attaquant->calculerDegats(*defenseur);
+         std::cout << "    └─ Dégâts calculés : " << degats << "\n" << std::endl;
         std::cout << "    ⚡ " << attaquant->getNom() << " attaque !" << std::endl;
         std::cout << "    💥 Dégâts infligés : " << degats << std::endl;
 
         defenseur->perdrePV(degats);
+        int pvApres = defenseur->getPv();
+        // --- ÉTAT APRÈS L'ATTAQUE ---
+        std::cout << "\n    📉 ÉTAT DU DÉFENSEUR :" << std::endl;
+        std::cout << "    ├─ PV avant : " << pvAvant << std::endl;
+        std::cout << "    ├─ PV après : " << pvApres << std::endl;
+        std::cout << "    └─ PV perdus : -" << (pvAvant - pvApres) << std::endl;
 
         // --- BARRE DE VIE DYNAMIQUE ---
         std::cout << "    " << std::left << std::setw(15) << defenseur->getNom() << " : ";
@@ -128,17 +158,4 @@ int combatEquipes(Joueur& j1, Joueur& j2){
         return 0; // Match nul
 }
 
-}
-// Fonction pour afficher une barre de vie ASCII
-void afficherBarreVie(int pvActuels, int pvMax) {
-    int longueur = 40;
-    // On s'assure que les PV ne sont pas négatifs pour le calcul
-    int pvCalcul = (pvActuels < 0) ? 0 : pvActuels;
-    int rempli = (pvCalcul * longueur) / pvMax;
-    
-    for (int i = 0; i < longueur; i++) {
-        if (i < rempli) std::cout << "█";
-        else std::cout << "░";
-    }
-    std::cout << "  " << pvActuels << "/" << pvMax;
 }

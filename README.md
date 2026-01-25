@@ -147,7 +147,8 @@ Gère l'équipe d'un joueur.
 - `getNbEquipe()` : Retourne le nombre de héros en équipe
 - `ajouterHero(Hero* h)` : Ajoute un héros à la réserve
 - `selectionnerEquipe()` : Sélectionne les 3 premiers héros pour le combat
-- `genererEquipeAleatoire()` : Génère 6 héros aléatoires et en sélectionne 3
+- `selectionnerEquipeInteractive()` : Permet au joueur de choisir interactivement 3 héros parmi les 6 générés
+- `genererEquipeAleatoire()` : Génère 6 héros aléatoires
 
 ---
 
@@ -209,17 +210,19 @@ Héros : ████████░░░░░░░░░░  75/100
 
 ### Lancement du jeu
 1. Exécutez `main.exe`
-2. Un menu s'affiche avec deux options :
+2. Un menu s'affiche avec trois options :
    - `[1]` Nouvelle Partie
-   - `[2]` Quitter
+   - `[2]` Mode Tournoi
+   - `[3]` Quitter
 
-### Nouveau jeu
+### Nouvelle Partie (Mode 1v1)
 1. **Entrez vos noms** : Chaque joueur rentre son nom
 2. **Génération des équipes** : 6 héros sont générés aléatoirement pour chaque joueur
    - Chaque héros reçoit une classe aléatoire (Guerrier, Mage, Archer, Assassin)
    - Les statistiques sont générées aléatoirement (50-100)
-3. **Affichage des équipes** : Visualisez les héros sélectionnés avec leurs stats
-4. **Début du combat** : Les deux équipes s'affrontent
+3. **Sélection interactive des héros** : Chaque joueur choisit 3 héros parmi les 6 générés
+4. **Affichage des équipes** : Visualisez les héros sélectionnés avec leurs stats
+5. **Début du combat** : Les deux équipes s'affrontent
 
 ### Pendant le combat
 - Les héros attaquent selon leur vitesse
@@ -229,6 +232,15 @@ Héros : ████████░░░░░░░░░░  75/100
   - Mage : Ignore 30% défense + dégâts variables
   - Archer : Coup critique 25% (x2) + Esquive 15%
   - Assassin : +50% dégâts au premier coup + Esquive
+
+### Mode Tournoi (3-4 joueurs)
+1. **Nombre de joueurs** : Choisissez entre 3 ou 4 participants
+2. **Entrée des noms** : Chaque joueur entre son nom
+3. **Génération et sélection** : Chaque joueur génère 6 héros et en choisit 3 interactivement
+4. **Arbre du tournoi** :
+   - **4 joueurs** : Demi-finale 1 (J1 vs J2) + Demi-finale 2 (J3 vs J4) + Grande Finale
+   - **3 joueurs** : Demi-finale (J1 vs J2) + Finale (Vainqueur vs J3) - Mode "King of the Hill"
+5. **Affichage du Champion** : Le champion ultime est couronné 👑
 
 ### Résultats
 À la fin du combat, le jeu affiche :
@@ -296,75 +308,50 @@ projetCombat/
                 Un combat épique vous attend !
 
                     [1] Nouvelle Partie
-                    [2] Quitter
+                    [2] Mode Tournoi
+                    [3] Quitter
 
-Votre choix : 1
-
->>> JOUEUR 1 <<<
-Entrez votre nom : Alice
-
->>> JOUEUR 2 <<<
-Entrez votre nom : Bob
+Votre choix : 2
 
 ============================================================
-              GENERATION DES EQUIPES
+                    🏆 MODE TOURNOI 🏆
 ============================================================
 
-Generation de l'equipe de Alice...
-Generation de l'equipe de Bob...
-✓ Equipes generees avec succes !
+Combien de joueurs participent ? (3 ou 4) : 3
+Nom du Joueur 1 : Alice
+Nom du Joueur 2 : Bob
+Nom du Joueur 3 : Charlie
+
+>>> Selection de l'equipe de Alice <<<
+Selectionnez 3 heros parmi les 6 disponibles (entrez le numero 1-6):
+
+─────────────────────────────────────────────────────────────
+[1] Guerrier - Conan l'Invaincu (PV: 70)
+[2] Guerrier - Borg le Rapide (PV: 55)
+[3] Assassin - Robin le Rapide (PV: 58)
+[4] Archer - Robin le Sombre (PV: 61)
+[5] Mage - Xerxas le Sombre (PV: 78)
+[6] Mage - Thalès le Sage (PV: 87)
+─────────────────────────────────────────────────────────────
+
+Heros 1/3 - Numero du heros a choisir (1-6) : 1
+Heros 2/3 - Numero du heros a choisir (1-6) : 2
+Heros 3/3 - Numero du heros a choisir (1-6) : 5
+
+✓ Equipe finalisee avec succes !
+
+[Même processus pour Bob et Charlie...]
+
+🥊 DEMI-FINALE 🥊
+[Alice combat Bob...]
+
+Le dernier challenger Charlie entre en lice !
+
+🔥 LA FINALE 🔥
+[Vainqueur affronte Charlie...]
 
 ============================================================
-       ⚔️  EQUIPE DE Alice ⚔️
-============================================================
-
-[1] ⚔️  GUERRIER - Conan le Hardi
-    PV       : 95  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░
-
-[2] 🔮 MAGE - Merlin l'Invaincu
-    PV       : 78  ▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░
-
-[3] 🏹 ARCHER - Legolas le Rapide
-    PV       : 82  ▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░
-
-...
-
-⚔️  DÉBUT DU DUEL ÉPIQUE  ⚔️
-     Conan le Hardi  VS  Guerrier Ennemi
-
-   ➔ Conan le Hardi prend l'initiative !
-
-  ╭─────────────────── TOUR  1 ───────────────────╮
-    ⚡ Conan le Hardi attaque !
-    💥 Dégâts infligés : 45
-    Guerrier Ennemi      : ████████████████░░░░░░░░░░  82/100
-
-  ╰──────────────────────────────────────────────╯
-
-...
-
-  🏆 VICTOIRE : Conan le Hardi ! 🏆
-
-============================================================
-              🏆  RESULTAT FINAL  🏆
-============================================================
-
-                Alice  VS  Bob
-
-─────────────────────────────────────────────────────────
-    Equipe de Alice                    Equipe de Bob
-─────────────────────────────────────────────────────────
-    ✓ Conan le Hardi                   ✗ Guerrier Ennemi
-    ✓ Merlin l'Invaincu                ✓ Mage Ennemi
-    ✗ Legolas le Rapide                ✗ Archer Ennemi
-─────────────────────────────────────────────────────────
-    2 heros survivant(s)                1 heros survivant(s)
-─────────────────────────────────────────────────────────
-
-           🎉🎉🎉  Alice REMPORTE LA VICTOIRE !  🎉🎉🎉
-
-     Merci d'avoir joue ! A bientot dans l'arene ! ⚔️
-
+👑 LE CHAMPION ULTIME EST : Alice 👑
 ============================================================
 ```
 
@@ -397,11 +384,15 @@ Generation de l'equipe de Bob...
 - ✅ 4 classes de héros avec bonus uniques
 - ✅ Génération aléatoire de héros
 - ✅ Système de combat 1v1 et équipe (3v3)
+- ✅ Mode Tournoi multi-joueurs (3-4 joueurs)
+- ✅ Sélection interactive des équipes
 - ✅ Affichage dynamique de la barre de vie
-- ✅ Menu de jeu avec boucle
-- ✅ Gestion des noms de joueurs
+- ✅ Affichage détaillé du combat (stats attaque/défense, PV avant/après)
+- ✅ Menu de jeu avec boucle principale améliorée
+- ✅ Gestion correcte des noms de joueurs (std::cin.ignore())
 - ✅ Calcul des dégâts avec bonus de classe
 - ✅ Statistiques complètes par héros
+- ✅ Support des caractères spéciaux UTF-8 (Windows)
 
 ---
 
