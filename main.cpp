@@ -22,11 +22,11 @@ void afficherStatsHero(Hero* h, int numero) {
     // 1. On détermine le symbole selon la classe
     std::string symbole;
     switch(h->getClasse()) {
-        case 1: symbole = "⚔️  GUERRIER"; break;
-        case 2: symbole = "🔮 MAGE"; break;
-        case 3: symbole = "🏹 ARCHER"; break;
-        case 4: symbole = "🗡️  ASSASSIN"; break;
-        default: symbole = "❓ INCONNU"; break;
+        case 1: symbole = " GUERRIER"; break;
+        case 2: symbole = " MAGE"; break;
+        case 3: symbole = " ARCHER"; break;
+        case 4: symbole = " ASSASSIN"; break;
+        default: symbole = " INCONNU"; break;
     }
     
     // 2. Paramètres pour le style des barres
@@ -85,7 +85,7 @@ int main() {
     int choixPrincipal = 0;
     while (true) {
         separateur();
-        std::cout << "                        ⚔️  DUNGEON AUTO-BATTLE  ⚔️" << std::endl;
+        std::cout << "                         DUNGEON AUTO-BATTLE  " << std::endl;
         separateur();
         std::cout << "                    Un combat épique vous attend !\n" << std::endl;
         std::cout << "                        [1] Nouvelle Partie" << std::endl;
@@ -139,7 +139,7 @@ int main() {
             
             // Afficher l'équipe du joueur 1
             separateur();
-            std::cout << "           🚩  EQUIPE DE " << nomJoueur1 << " 🚩" << std::endl;
+            std::cout << "             EQUIPE DE " << nomJoueur1 << " @" << std::endl;
             separateur();
             std::cout << std::endl;
             
@@ -153,7 +153,7 @@ int main() {
             // Afficher l'équipe du joueur 2
             std::cout << "\n";
             separateur();
-            std::cout << "           🏁  EQUIPE DE " << nomJoueur2 << " 🏁" << std::endl;
+            std::cout << "             EQUIPE DE " << nomJoueur2 << " µ" << std::endl;
             separateur();
             std::cout << std::endl;
             
@@ -167,7 +167,7 @@ int main() {
             // Début du combat
             std::cout << "\n";
             separateur();
-            std::cout << "              ⚔️  QUE LE COMBAT COMMENCE !  ⚔️" << std::endl;
+            std::cout << "                QUE LE COMBAT COMMENCE !  " << std::endl;
             separateur();
             std::cout << "\n                " << nomJoueur1 << "  VS  " << nomJoueur2 << "\n" << std::endl;
             
@@ -179,7 +179,7 @@ int main() {
             // Affichage du résultat final
             std::cout << "\n";
             separateur();
-            std::cout << "                    🏆  RESULTAT FINAL  🏆" << std::endl;
+            std::cout << "                     RESULTAT FINAL  " << std::endl;
             separateur();
             std::cout << "\n                " << nomJoueur1 << "  VS  " << nomJoueur2 << "\n" << std::endl;
             
@@ -234,24 +234,24 @@ int main() {
             // Annonce du vainqueur
             std::cout << "\n";
             if (resultat == 1) {
-                std::cout << "           🎉🎉🎉  " << nomJoueur1 << " REMPORTE LA VICTOIRE !  🎉🎉🎉" << std::endl;
+                std::cout << "          ###  " << nomJoueur1 << " REMPORTE LA VICTOIRE !  ###" << std::endl;
                 std::cout << "\n" << nomJoueur2 << " n'a plus de heros en vie !" << std::endl;
             } else if (resultat == 2) {
-                std::cout << "           🎉🎉🎉  " << nomJoueur2 << " REMPORTE LA VICTOIRE !  🎉🎉🎉" << std::endl;
+                std::cout << "    ###        " << nomJoueur2 << " REMPORTE LA VICTOIRE !  ###" << std::endl;
                 std::cout << "\n" << nomJoueur1 << " n'a plus de heros en vie !" << std::endl;
             } else {
-                std::cout << "                   🤝  MATCH NUL !  🤝" << std::endl;
+                std::cout << "              ~~~~       MATCH NUL !  ~~~~" << std::endl;
             }
             
             std::cout << "\n";
             separateur();
-            std::cout << "\n     Merci d'avoir joue ! A bientot dans l'arene ! ⚔️\n" << std::endl;
+            std::cout << "\n     Merci d'avoir joue ! A bientot dans l'arene ! \n" << std::endl;
             separateur();
         }
         else if (choixPrincipal == 2) {
             // Mode tournoi
             separateur();
-            std::cout << "                    🏆 MODE TOURNOI 🏆" << std::endl;
+            std::cout << "        ========     MODE TOURNOI  ========" << std::endl;
             separateur();
 
             int nbJoueurs;
@@ -279,38 +279,38 @@ int main() {
             // Logique de l'arbre de tournoi
             if (nbJoueurs == 4) {
                 // Demi-finale 1
-                std::cout << "\n🥊 DEMI-FINALE 1 🥊" << std::endl;
+                std::cout << "\n        ========     DEMI-FINALE 1  ========" << std::endl;
                 Joueur* g1 = nullptr;
                 int resultat1 = combatEquipes(*participants[0], *participants[1]);
                 g1 = (resultat1 == 1) ? participants[0] : participants[1];
                 
                 // Demi-finale 2
-                std::cout << "\n🥊 DEMI-FINALE 2 🥊" << std::endl;
+                std::cout << "\n        ========     DEMI-FINALE 2  ========" << std::endl;
                 Joueur* g2 = nullptr;
                 int resultat2 = combatEquipes(*participants[2], *participants[3]);
                 g2 = (resultat2 == 1) ? participants[2] : participants[3];
                 
                 // Finale
-                std::cout << "\n🔥 LA GRANDE FINALE 🔥" << std::endl;
+                std::cout << "\n        ========     GRANDE FINALE  ========" << std::endl;
                 int resultatFinal = combatEquipes(*g1, *g2);
                 grandChampion = (resultatFinal == 1) ? g1 : g2;
             } 
             else if (nbJoueurs == 3) {
                 // Mode "King of the Hill"
-                std::cout << "\n🥊 DEMI-FINALE 🥊" << std::endl;
+                std::cout << "\n        ========     DEMI-FINALE  ========" << std::endl;
                 Joueur* g1 = nullptr;
                 int resultat1 = combatEquipes(*participants[0], *participants[1]);
                 g1 = (resultat1 == 1) ? participants[0] : participants[1];
                 
                 std::cout << "\nLe dernier challenger " << participants[2]->getNom() << " entre en lice !" << std::endl;
-                std::cout << "\n🔥 LA FINALE 🔥" << std::endl;
+                std::cout << "\n        ========     FINALE  ========" << std::endl;
                 int resultatFinal = combatEquipes(*g1, *participants[2]);
                 grandChampion = (resultatFinal == 1) ? g1 : participants[2];
             }
 
             // Cérémonie de victoire
             separateur();
-            std::cout << "👑 LE CHAMPION ULTIME EST : " << grandChampion->getNom() << " 👑" << std::endl;
+            std::cout << "        ========     CHAMPION ULTIME : " << grandChampion->getNom() << "  ========" << std::endl;
             separateur();
 
             // Nettoyage mémoire
@@ -325,6 +325,6 @@ int main() {
         }
     }
 
-    std::cout << "Au revoir et à bientôt dans l'arène ! ⚔️" << std::endl;
+    std::cout << "  ~~~~~~  Au revoir et à bientôt dans l'arène !  ~~~~~~" << std::endl;
     return 0;
 }

@@ -67,19 +67,19 @@ void Hero::setEstVivant(bool vivant) {
 void Hero::appliquerSaignement(int tours) {
     estSaignant = true;
     toursSaignement = tours;
-    std::cout << "    🩸 " << nom << " saigne ! (" << tours << " tours)" << std::endl;
+    std::cout << "     " << nom << " saigne ! (" << tours << " tours)" << std::endl;
 }
 
 void Hero::appliquerBouclier(int tours) {
     aBouclier = true;
     toursBouclier = tours;
-    std::cout << "    🛡️ " << nom << " active un bouclier ! (" << tours << " tours)" << std::endl;
+    std::cout << "     " << nom << " active un bouclier ! (" << tours << " tours)" << std::endl;
 }
 
 void Hero::appliquerBrulure(int tours) {
     estBrule = true;
     toursBrulure = tours;
-    std::cout << "    🔥 " << nom << " brûle ! (" << tours << " tours)" << std::endl;
+    std::cout << "     " << nom << " brûle ! (" << tours << " tours)" << std::endl;
 }
 
 void Hero::effetDebutTour() {
@@ -90,7 +90,7 @@ void Hero::effetDebutTour() {
     // Gérer le saignement
     if (estSaignant) {
         int degats = pvMax * 0.05;
-        std::cout << "    🩸 " << nom << " perd " << degats << " PV (saignement)" << std::endl;
+        std::cout << "     " << nom << " perd " << degats << " PV (saignement)" << std::endl;
         perdrePV(degats);
         toursSaignement--;
         if (toursSaignement <= 0) {
@@ -101,7 +101,7 @@ void Hero::effetDebutTour() {
     // Gérer la brûlure
     if (estBrule) {
         int degats = pvMax * 0.08;
-        std::cout << "    🔥 " << nom << " subit " << degats << " dégâts (brûlure)" << std::endl;
+        std::cout << "     " << nom << " subit " << degats << " dégâts (brûlure)" << std::endl;
         perdrePV(degats);
         toursBrulure--;
         if (toursBrulure <= 0) {
@@ -128,7 +128,7 @@ void Hero::utiliserPotion() {
         pv += soin;
         if (pv > pvMax) pv = pvMax;  // Ne pas dépasser les PV max
         
-        std::cout << "    🧪 " << nom << " utilise une Potion ! (+" << soin << " PV)" << std::endl;
+        std::cout << "     " << nom << " utilise une Potion ! (+" << soin << " PV)" << std::endl;
         aPotion = false;  // La potion est consommée
     }
 }
@@ -152,7 +152,7 @@ int Hero::calculerDegats(const Hero& cible) const {
     // Si la cible a un bouclier, réduire les dégâts
     if (cible.aBouclier) {
         degats = degats * 0.5; // 50% de réduction
-        std::cout << "    🛡️ Bouclier actif ! Dégâts réduits de moitié" << std::endl;
+        std::cout << "     " << "Bouclier actif ! Dégâts réduits de moitié" << std::endl;
     }
 
     // Minimum 5 dégâts

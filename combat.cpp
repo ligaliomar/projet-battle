@@ -36,7 +36,7 @@ int combat(Hero* h1, Hero* h2) {
 
     // --- EN-TÊTE DU DUEL ---
     std::cout << "\n╔════════════════════════════════════════════════════════════╗" << std::endl;
-    std::cout << "║              ⚔️  DÉBUT DU DUEL ÉPIQUE  ⚔️               ║" << std::endl;
+    std::cout << "║                DÉBUT DU DUEL ÉPIQUE              ║" << std::endl;
     std::cout << "╚════════════════════════════════════════════════════════════╝" << std::endl;
     std::cout << "      " << h1->getNom() << "  VS  " << h2->getNom() << "\n" << std::endl;
 
@@ -59,7 +59,7 @@ int combat(Hero* h1, Hero* h2) {
 
         attaquant->effetDebutTour();
          // --- JOURNAL DÉTAILLÉ ---
-        std::cout << "\n    📊 DÉTAILS DE L'ATTAQUE :" << std::endl;
+        std::cout << "\n     DÉTAILS DE L'ATTAQUE :" << std::endl;
         std::cout << "    ├─ Attaquant : " << attaquant->getNom() << std::endl;
         std::cout << "    ├─ Défenseur : " << defenseur->getNom() << std::endl;
         std::cout << "    ├─ Attaque base : " << attaquant->getAttaque() << std::endl;
@@ -69,13 +69,13 @@ int combat(Hero* h1, Hero* h2) {
 
         int degats = attaquant->calculerDegats(*defenseur);
          std::cout << "    └─ Dégâts calculés : " << degats << "\n" << std::endl;
-        std::cout << "    ⚡ " << attaquant->getNom() << " attaque !" << std::endl;
-        std::cout << "    💥 Dégâts infligés : " << degats << std::endl;
+        std::cout << "     " << attaquant->getNom() << " attaque !" << std::endl;
+        std::cout << "     Dégâts infligés : " << degats << std::endl;
 
         defenseur->perdrePV(degats);
         int pvApres = defenseur->getPv();
         // --- ÉTAT APRÈS L'ATTAQUE ---
-        std::cout << "\n    📉 ÉTAT DU DÉFENSEUR :" << std::endl;
+        std::cout << "\n     ÉTAT DU DÉFENSEUR :" << std::endl;
         std::cout << "    ├─ PV avant : " << pvAvant << std::endl;
         std::cout << "    ├─ PV après : " << pvApres << std::endl;
         std::cout << "    └─ PV perdus : -" << (pvAvant - pvApres) << std::endl;
@@ -88,7 +88,7 @@ int combat(Hero* h1, Hero* h2) {
         attaquant->effetFinTour();
 
         if (defenseur->estVaincu()) {
-            std::cout << "    💀 " << defenseur->getNom() << " est KO !" << std::endl;
+            std::cout << "     " << defenseur->getNom() << " est KO !" << std::endl;
             std::cout << "  ╰──────────────────────────────────────────────╯" << std::endl;
             break;
         }
@@ -104,7 +104,7 @@ int combat(Hero* h1, Hero* h2) {
 
     // --- RÉSULTAT ---
     Hero* gagnant = h1->getEstVivant() ? h1 : h2;
-    std::cout << "\n  🏆 VICTOIRE : " << gagnant->getNom() << " ! 🏆\n" << std::endl;
+    std::cout << "\n   VICTOIRE : " << gagnant->getNom() << " ! \n" << std::endl;
 
     int vainqueur = (h1->getEstVivant()) ? 1 : (h2->getEstVivant() ? 2 : 0);
     if (vainqueur != 0) gagnant->reinitialiserPV();
