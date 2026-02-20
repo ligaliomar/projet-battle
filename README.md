@@ -2,7 +2,7 @@
 
 Un jeu de combat automatique en C++ où deux joueurs créent des équipes de héros qui s'affrontent dans des batailles épiques !
 
-**Auteurs** : Asmae Zaloufi et Omar Senouci
+**Auteurs** : Asmae Zaloufi et  LIGALI Oumar
 
 ---
 
